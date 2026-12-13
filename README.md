@@ -2,29 +2,33 @@
 
 ## Project Overview
 
-This is a practical API testing project using the CoinGecko API.
+This project demonstrates practical API testing using the CoinGecko API.
 
-## Tools
-
+## Tools Used
 - Postman
-- CoinGecko API
+- REST API
+- JSON
 - GitHub
 
 ## Tests Performed
-
-- API connection test (GET /ping)
-- Cryptocurrency price request (GET /simple/price)
-- HTTP status code verification
+- API connection (Ping)
+- Bitcoin price verification
+- Ethereum price verification
+- Solana price verification
+- Price validation
+- Unknown cryptocurrency validation
+- Data type validation
 
 ## Test Results
 
-- GET /ping — 200 OK
-- GET /simple/price — successful response
+All 7 tests passed successfully.
 
-## Learning Objectives
+## Skills Demonstrated
+- API Testing
+- GET Requests
+- JSON Response Validation
+- Basic QA Testing
+- API Documentation
 
-- Understanding REST APIs
-- Sending GET requests
-- Working with API headers
-- Analyzing HTTP status codes
-- Documenting API testing results
+## Author
+GitHub: asiryan1994-lgtm
