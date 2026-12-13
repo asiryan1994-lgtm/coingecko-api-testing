@@ -1,0 +1,338 @@
+{
+  "info": {
+    "_postman_id": "e4504bbd-3b3e-417e-a03e-63a4301ad349",
+    "name": "CoinGecko API Testing",
+    "description": "### Welcome to Postman! This is your first collection.\n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests  \n• Test your API in real-world scenarios  \n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60787732",
+    "_collection_link": "https://go.postman.co/collection/60787732-e4504bbd-3b3e-417e-a03e-63a4301ad349?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "postman-echo.com/get",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "postman-echo.com/post",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "https://pro-api.coingecko.com/api/v3/simple/price",
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-cg-pro-api-key",
+            "value": "CG-WvpDhrBxXT8TndvGQ1Rp2qip"
+          }
+        ],
+        "url": {
+          "raw": "https://pro-api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd",
+          "protocol": "https",
+          "host": [
+            "pro-api",
+            "coingecko",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "simple",
+            "price"
+          ],
+          "query": [
+            {
+              "key": "ids",
+              "value": "bitcoin,ethereum,solana"
+            },
+            {
+              "key": "vs_currencies",
+              "value": "usd"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://pro-api.coingecko.com/api/v3/ping",
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "maxResponseSize": 52428800,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-cg-pro-api-key",
+            "value": "CG-WvpDhrBxXT8TndvGQ1Rp2qip"
+          },
+          {
+            "key": "",
+            "value": ""
+          },
+          {
+            "key": "",
+            "value": ""
+          },
+          {
+            "key": "",
+            "value": ""
+          }
+        ],
+        "url": {
+          "raw": "https://pro-api.coingecko.com/api/v3/ping",
+          "protocol": "https",
+          "host": [
+            "pro-api",
+            "coingecko",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "ping"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://pro-api.coingecko.com/api/v3/simple/price",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-cg-pro-api-key",
+            "value": "CG-WvpDhrBxXT8TndvGQ1Rp2qip"
+          }
+        ],
+        "url": {
+          "raw": "https://pro-api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd",
+          "protocol": "https",
+          "host": [
+            "pro-api",
+            "coingecko",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "simple",
+            "price"
+          ],
+          "query": [
+            {
+              "key": "ids",
+              "value": "bitcoin,ethereum,solana"
+            },
+            {
+              "key": "vs_currencies",
+              "value": "usd"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ping-API Connection.",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-cg-pro-api-key",
+            "value": "CG-WvpDhrBxXT8TndvGQ1Rp2qip"
+          }
+        ],
+        "url": {
+          "raw": "https://pro-api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd",
+          "protocol": "https",
+          "host": [
+            "pro-api",
+            "coingecko",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "simple",
+            "price"
+          ],
+          "query": [
+            {
+              "key": "ids",
+              "value": "bitcoin,ethereum,solana"
+            },
+            {
+              "key": "vs_currencies",
+              "value": "usd"
+            }
+          ]
+        },
+        "description": "Checks CoinGecko API connectivity."
+      },
+      "response": []
+    },
+    {
+      "name": "Simple Price- BTC ETH SOL",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const data = pm.response.json();",
+              "",
+              "pm.test(\"Bitcoin exists\", function () {",
+              "    pm.expect(data).to.have.property(\"bitcoin\");",
+              "});",
+              "",
+              "pm.test(\"Ethereum exists\", function () {",
+              "    pm.expect(data).to.have.property(\"ethereum\");",
+              "});",
+              "",
+              "pm.test(\"Solana exists\", function () {",
+              "    pm.expect(data).to.have.property(\"solana\");",
+              "});",
+              "",
+              "pm.test(\"All prices are greater than zero\", function () {",
+              "    pm.expect(data.bitcoin.usd).to.be.above(0);",
+              "    pm.expect(data.ethereum.usd).to.be.above(0);",
+              "    pm.expect(data.solana.usd).to.be.above(0);",
+              "});",
+              "pm.test(\"Unknown coin is not returned\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data).to.not.have.property(\"nonexistentcoin123\");",
+              "});",
+              "pm.test(\"Ethereum price is a number\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.ethereum.usd).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Solana price is a number\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.solana.usd).to.be.a(\"number\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-cg-pro-api-key",
+            "value": "CG-WvpDhrBxXT8TndvGQ1Rp2qip"
+          }
+        ],
+        "url": {
+          "raw": "https://pro-api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,nonexistentcoin123&vs_currencies=xyz123",
+          "protocol": "https",
+          "host": [
+            "pro-api",
+            "coingecko",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v3",
+            "simple",
+            "price"
+          ],
+          "query": [
+            {
+              "key": "ids",
+              "value": "bitcoin,ethereum,solana,nonexistentcoin123"
+            },
+            {
+              "key": "vs_currencies",
+              "value": "xyz123"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
