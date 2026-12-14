@@ -1,35 +1,56 @@
 # CoinGecko API Requests
 
+## Project Overview
+
+This document describes API requests used to test CoinGecko API functionality with Postman.
+
 ## Base URL
 
-https://pro-api.coingecko.com/api/v3
+`https://pro-api.coingecko.com/api/v3`
 
 ## Authentication
 
-- Method: API Key
-- Header: x-cg-pro-api-key
+- Authentication Method: API Key
+- Header: `x-cg-pro-api-key`
+- Content Type: `application/json`
 
-## Request 1: Ping
-
-- Method: GET
-- Endpoint: /ping
-- Purpose: Check API connectivity
-- Expected response: 200 OK
-
-## Request 2: Simple Price
+## Request 1: API Ping
 
 - Method: GET
-- Endpoint: /simple/price
+- Endpoint: `/ping`
+- Full URL: `/ping`
+- Purpose: Check API connectivity.
+- Expected Status Code: 200 OK
+- Actual Status Code: 200 OK
+
+## Request 2: Cryptocurrency Simple Price
+
+- Method: GET
+- Endpoint: `/simple/price`
 
 ### Query Parameters
 
-- ids: bitcoin, ethereum, solana
-- vs_currencies: usd
+| Parameter | Value |
+|---|---|
+| ids | bitcoin, ethereum, solana |
+| vs_currencies | usd |
 
 ### Purpose
 
 Retrieve cryptocurrency prices in USD.
 
+### Expected Response
+
+- HTTP Status: 200 OK
+- Response Format: JSON
+- Price data for requested cryptocurrencies.
+
 ## Testing Tool
 
-Postman
+- Postman
+- HTTP Method: GET
+- API Type: REST
+
+## Conclusion
+
+Two API requests were successfully tested using Postman. The project demonstrates API connectivity testing, authentication configuration, query parameter handling and JSON response validation.
